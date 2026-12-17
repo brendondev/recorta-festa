@@ -188,6 +188,38 @@ p {
   box-shadow: 0 5px 25px #35234c04;
   overflow: hidden;
 }
+.offline-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 10px 14px;
+  margin: -12px 0 20px;
+  color: var(--muted);
+  background: #eeebf4;
+  border-radius: 10px;
+}
+.offline-bar > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.offline-bar svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+.offline-bar p {
+  font-size: 12px;
+}
+.offline-bar[data-ready="true"] {
+  background: #eaf3ee;
+  color: #216754;
+}
+.offline-bar .text-button {
+  min-height: 36px;
+}
 .controls {
   padding: 28px;
   border-right: 1px solid var(--line);

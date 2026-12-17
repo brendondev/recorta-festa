@@ -28,7 +28,9 @@ Para disponibilizar sem depender do computador, publique o conteúdo de `dist/` 
 - O compartilhamento mostra os aplicativos que o próprio aparelho oferece; a presença do aplicativo da impressora depende dele.
 - Não foi feita uma impressão física: a precisão final também depende do serviço de impressão e da impressora.
 - Saída rasterizada em 150 dpi; imagens pequenas recebem aviso. Limite de 60 folhas por painel e arquivos de até 35 MB. JPG, PNG e WebP são as opções mais compatíveis; HEIC depende do navegador.
-- Em HTTPS ou localhost, após a primeira abertura, os arquivos carregados ficam disponíveis para uso offline pelo service worker. A foto escolhida não é salva entre sessões.
+- Na versão publicada em HTTPS (ou em localhost), abra uma vez com internet e espere o aviso “Pronto para usar sem internet neste aparelho”. O aplicativo guarda todos os arquivos da versão, inclusive os necessários para gerar o PDF. Depois ele pode ser reaberto sem conexão. A foto escolhida não é salva entre sessões.
+- Para ter um ícone na tela inicial, use “Instalar no celular” quando disponível. No Android, também há “Instalar aplicativo” no menu do navegador. No iPhone, abra no Safari e use Compartilhar → Adicionar à Tela de Início. Limpar os dados do navegador ou a remoção dos arquivos pelo próprio aparelho pode exigir uma nova abertura com internet.
+- Offline não dispensa a conexão local com a impressora. Escolher fotos da galeria, recortar e gerar as folhas funciona sem internet; enviar à impressora depende do serviço de impressão do celular.
 
 ## Desenvolvimento
 

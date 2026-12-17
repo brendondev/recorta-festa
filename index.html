@@ -7,10 +7,17 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <meta name="theme-color" content="#6943a5" />
-    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
-    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta
+      name="robots"
+      content="noindex, nofollow, noarchive, nosnippet, noimageindex"
+    />
+    <meta
+      name="googlebot"
+      content="noindex, nofollow, noarchive, nosnippet, noimageindex"
+    />
     <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%icon.svg" />
+    <link rel="apple-touch-icon" href="%BASE_URL%icon-192.png" />
     <title>Recorta Festa · Do celular para a sua festa</title>
   </head>
   <body>
@@ -36,6 +43,17 @@
           ><i data-lucide="shield-check"></i> Suas fotos ficam neste
           aparelho</span
         >
+      </div>
+      <div class="offline-bar" aria-label="Uso sem internet">
+        <div>
+          <i data-lucide="download"></i>
+          <p id="offline-status" role="status" aria-live="polite">
+            Preparando o aplicativo para usar sem internet…
+          </p>
+        </div>
+        <button id="install-app" class="text-button" hidden>
+          Instalar no celular <i data-lucide="arrow-up-right"></i>
+        </button>
       </div>
       <div class="workspace">
         <section class="controls" aria-label="Configurar painel">
@@ -271,7 +289,15 @@
       <p class="error" id="error" role="alert" hidden></p>
       <footer>
         <span>Feito para facilitar a vida de quem faz a festa.</span>
-        <span class="developer-credit">Desenvolvido por <a href="https://brendonhub.pages.dev" target="_blank" rel="noopener noreferrer nofollow">brendonhub.pages.dev</a></span>
+        <span class="developer-credit"
+          >Desenvolvido por
+          <a
+            href="https://brendonhub.pages.dev"
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            >brendonhub.pages.dev</a
+          ></span
+        >
       </footer>
     </main>
     <dialog id="output-dialog" aria-labelledby="output-title">
@@ -360,6 +386,25 @@
         A impressora precisa estar configurada no celular. A escolha da
         impressora e a confirmação ficam na tela do próprio aparelho.
       </p>
+      <details class="assembly">
+        <summary>Como usar sem internet?</summary>
+        <p class="print-note">
+          Abra uma vez com internet e espere aparecer “Pronto para usar sem
+          internet”. Depois, você pode abrir de novo, escolher fotos da galeria
+          e preparar as folhas sem conexão.
+        </p>
+        <p class="print-note">
+          Para deixar um ícone no celular: no Android, use “Instalar aplicativo”
+          no menu do navegador; no iPhone, abra no Safari e toque em
+          Compartilhar → Adicionar à Tela de Início.
+        </p>
+        <p class="print-note">
+          A impressão ainda precisa de conexão com a impressora. As fotos
+          escolhidas não ficam salvas ao fechar o aplicativo. Se limpar os dados
+          do navegador, abra novamente com internet para preparar o acesso
+          offline.
+        </p>
+      </details>
       <button class="primary" data-close>Entendi, vamos começar</button>
     </dialog>
     <div id="print-root" aria-hidden="true"></div>

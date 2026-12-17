@@ -309,7 +309,8 @@ $("upload").addEventListener("change", (e) => {
   if (file) loadImage(file, file.name);
 });
 for (const id of ["demo", "empty-demo"])
-  $(id).onclick = () => loadImage(import.meta.env.BASE_URL + "exemplo.svg", "Exemplo de festa");
+  $(id).onclick = () =>
+    loadImage(import.meta.env.BASE_URL + "exemplo.svg", "Exemplo de festa");
 for (const name of ["dragenter", "dragover"])
   $("dropzone").addEventListener(name, (e) => {
     e.preventDefault();
@@ -596,5 +597,78 @@ window.addEventListener("beforeprint", () => {
 });
 iconize();
 update();
-if ("serviceWorker" in navigator && import.meta.env.PROD)
-  navigator.serviceWorker.register(import.meta.env.BASE_URL + "sw.js").catch(() => {});
+let offlineReady = false;
+let installPrompt = null;
+const offlineBar = document.querySelector(".offline-bar");
+function showOfflineStatus() {
+  offlineBar.dataset.ready = String(offlineReady);
+  $("offline-status").textContent = offlineReady
+    ? navigator.onLine
+      ? "Pronto para usar sem internet neste aparelho."
+      : "Sem internet. Pode continuar usando normalmente."
+    : navigator.onLine
+      ? "Preparando o aplicativo para usar sem internet…"
+      : "Conecte à internet uma vez para preparar o acesso offline.";
+}
+function checkOfflineReady(worker) {
+  if (!worker) return;
+  const channel = new MessageChannel();
+  const timeout = setTimeout(() => channel.port1.close(), 4000);
+  channel.port1.onmessage = (event) => {
+    clearTimeout(timeout);
+    channel.port1.close();
+    if (event.data?.ready) {
+      offlineReady = true;
+      showOfflineStatus();
+    }
+  };
+  worker.postMessage({ type: "OFFLINE_STATUS" }, [channel.port2]);
+}
+for (const event of ["online", "offline"])
+  window.addEventListener(event, showOfflineStatus);
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  installPrompt = event;
+  $("install-app").hidden = false;
+});
+$("install-app").onclick = async () => {
+  if (!installPrompt) return;
+  const prompt = installPrompt;
+  installPrompt = null;
+  $("install-app").hidden = true;
+  try {
+    await prompt.prompt();
+    await prompt.userChoice;
+  } catch {
+    /* Browser menu remains available. */
+  }
+};
+window.addEventListener("appinstalled", () => {
+  installPrompt = null;
+  $("install-app").hidden = true;
+});
+if ("serviceWorker" in navigator && import.meta.env.PROD) {
+  navigator.serviceWorker.addEventListener("controllerchange", () =>
+    checkOfflineReady(navigator.serviceWorker.controller),
+  );
+  navigator.serviceWorker
+    .register(import.meta.env.BASE_URL + "sw.js", { updateViaCache: "none" })
+    .then((reg) => {
+      checkOfflineReady(reg.active);
+      reg.addEventListener("updatefound", () => {
+        const worker = reg.installing;
+        worker?.addEventListener("statechange", () => {
+          if (worker.state === "activated") checkOfflineReady(worker);
+        });
+      });
+      return navigator.serviceWorker.ready;
+    })
+    .then((reg) => checkOfflineReady(reg.active))
+    .catch(() => {
+      $("offline-status").textContent =
+        "Não foi possível preparar o acesso offline. Reabra com internet para tentar de novo.";
+    });
+} else {
+  $("offline-status").textContent =
+    "Para usar sem internet, abra a versão publicada no navegador do celular.";
+}
