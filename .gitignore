@@ -1,0 +1,12 @@
+node_modules/
+dist/
+evidence/
+desktop.png
+mobile.png
+mobile-dialog.png
+impressao-teste.pdf
+painel-exemplo.pdf
+teste.txt
+.env
+.env.*
+!.env.example

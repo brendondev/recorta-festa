@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#6943a5" />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%icon.svg" />
+    <title>Recorta Festa · Do celular para a sua festa</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="%BASE_URL%" aria-label="Recorta Festa, início"
+        ><span class="brand-icon"><i data-lucide="scissors"></i></span
+        ><span
+          >recorta<span class="brand-light">festa</span
+          ><small>SEU ATELIÊ DE IMPRESSÃO</small></span
+        ></a
+      ><button class="help-button" id="help">
+        <i data-lucide="circle-help"></i><span>Como funciona</span>
+      </button>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <div class="eyebrow">UM POUQUINHO DE PAPEL, UMA FESTA INTEIRA.</div>
+          <h1>Sua ideia em tamanho de festa.</h1>
+          <p>Escolha a imagem. A gente divide as folhas para você montar.</p>
+        </div>
+        <span class="privacy"
+          ><i data-lucide="shield-check"></i> Suas fotos ficam neste
+          aparelho</span
+        >
+      </div>
+      <div class="workspace">
+        <section class="controls" aria-label="Configurar painel">
+          <div class="step">
+            <span class="step-number">1</span>
+            <h2>Escolha sua imagem</h2>
+          </div>
+          <label class="upload" id="dropzone"
+            ><input id="upload" type="file" accept="image/*" /><span
+              class="upload-icon"
+              ><i data-lucide="image-plus"></i></span
+            ><strong id="upload-title">Toque para escolher uma foto</strong
+            ><span id="upload-subtitle"
+              >Da galeria ou dos arquivos do celular</span
+            ><span class="upload-cta"
+              >Escolher imagem <i data-lucide="arrow-up-right"></i></span
+          ></label>
+          <button class="text-button demo-button" id="demo">
+            Só quero experimentar <i data-lucide="arrow-right"></i>
+          </button>
+          <div class="section-divider"></div>
+          <div class="step">
+            <span class="step-number">2</span>
+            <h2>Defina o formato e o tamanho</h2>
+          </div>
+          <fieldset class="shapes">
+            <legend>Formato do recorte</legend>
+            <div class="shape-options">
+              <button type="button" data-shape="rect" aria-pressed="false">
+                <span class="shape-symbol rectangle"></span>Retângulo
+              </button>
+              <button type="button" data-shape="rounded" aria-pressed="true">
+                <span class="shape-symbol rounded"></span>Arredondado
+              </button>
+              <button type="button" data-shape="circle" aria-pressed="false">
+                <span class="shape-symbol circle"></span>Redondo
+              </button>
+              <button type="button" data-shape="arch" aria-pressed="false">
+                <span class="shape-symbol arch"></span>Arco
+              </button>
+            </div>
+          </fieldset>
+          <div class="dimensions">
+            <label for="width"
+              >Largura
+              <div class="input-unit">
+                <input
+                  id="width"
+                  type="number"
+                  inputmode="decimal"
+                  min="5"
+                  max="300"
+                  step="0.1"
+                  value="40"
+                /><span>cm</span>
+              </div></label
+            ><button
+              id="lock"
+              class="lock-button"
+              aria-label="Manter proporção da imagem"
+              aria-pressed="false"
+              title="Manter proporção da imagem"
+            >
+              <i data-lucide="link-2-off"></i></button
+            ><label for="height"
+              >Altura
+              <div class="input-unit">
+                <input
+                  id="height"
+                  type="number"
+                  inputmode="decimal"
+                  min="5"
+                  max="300"
+                  step="0.1"
+                  value="50"
+                /><span>cm</span>
+              </div></label
+            >
+          </div>
+          <p class="field-hint" id="size-hint">
+            Medida final do painel, depois de juntar as folhas.
+          </p>
+          <div class="radius-control" id="radius-row">
+            <label for="radius"
+              >Cantos arredondados <span id="radius-value">3 cm</span></label
+            ><input
+              id="radius"
+              type="range"
+              min="0.5"
+              max="10"
+              step="0.5"
+              value="3"
+            />
+          </div>
+          <details class="adjustments">
+            <summary>
+              <i data-lucide="sliders-horizontal"></i> Ajustar imagem e divisão
+              <i data-lucide="chevron-down"></i>
+            </summary>
+            <div class="adjust-body">
+              <label for="zoom"
+                >Aproximar a imagem
+                <input
+                  id="zoom"
+                  type="range"
+                  min="1"
+                  max="3"
+                  step="0.05"
+                  value="1"
+              /></label>
+              <label for="position-x"
+                >Mover para os lados
+                <input
+                  id="position-x"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="50"
+              /></label>
+              <label for="position-y"
+                >Mover para cima ou para baixo
+                <input
+                  id="position-y"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="50"
+              /></label>
+              <button class="secondary small" id="rotate">
+                <i data-lucide="rotate-cw"></i> Girar imagem
+              </button>
+              <div class="division-title">Em quantas partes?</div>
+              <div class="grid-inputs">
+                <label for="cols"
+                  >Na horizontal<select id="cols">
+                    <option value="auto">Automático</option>
+                  </select></label
+                ><label for="rows"
+                  >Na vertical<select id="rows">
+                    <option value="auto">Automático</option>
+                  </select></label
+                >
+              </div>
+              <p class="field-hint">
+                Cada parte ocupa uma folha A4. Você pode escolher mais partes
+                sem mudar o tamanho final.
+              </p>
+              <label class="checkbox"
+                ><input id="outline" type="checkbox" checked /> Marcar o
+                contorno para recortar</label
+              >
+            </div>
+          </details>
+        </section>
+        <section class="preview-panel" aria-label="Prévia do painel">
+          <div class="preview-heading">
+            <div>
+              <span class="eyebrow">ANTES DA TESOURA</span>
+              <h2>Olha como vai ficar</h2>
+            </div>
+            <span class="live-badge"><span></span> Prévia</span>
+          </div>
+          <div class="preview-tabs" role="group" aria-label="Modo da prévia">
+            <button id="view-art" aria-pressed="true">
+              <i data-lucide="image"></i> Painel montado</button
+            ><button id="view-grid" aria-pressed="false">
+              <i data-lucide="layout-grid"></i> Divisão das folhas
+            </button>
+          </div>
+          <div class="cutting-mat" id="mat">
+            <div class="empty-state" id="empty">
+              <div class="paper-stack">
+                <span></span><span></span><i data-lucide="flower-2"></i>
+              </div>
+              <h3>O próximo painel começa aqui.</h3>
+              <p>
+                Escolha uma imagem para ver seu<br />recorte no tamanho que você
+                precisa.
+              </p>
+              <button id="empty-demo" class="text-button">
+                Ver um exemplo <i data-lucide="arrow-right"></i>
+              </button>
+            </div>
+            <div id="art-stage" hidden>
+              <div class="measure top" id="measure-w"></div>
+              <div class="art-wrap">
+                <canvas
+                  id="preview"
+                  aria-label="Imagem com formato e divisões escolhidos"
+                ></canvas>
+                <div id="grid-overlay" aria-hidden="true"></div>
+              </div>
+              <div class="measure bottom" id="measure-h"></div>
+            </div>
+          </div>
+          <div class="preview-summary">
+            <div class="summary-icon"><i data-lucide="files"></i></div>
+            <div>
+              <strong id="sheet-summary">Tudo pronto para sua ideia</strong
+              ><span id="sheet-detail"
+                >Folhas A4 comuns, do jeitinho que você tem em casa.</span
+              >
+            </div>
+            <span class="a4-tag">A4</span>
+          </div>
+          <p class="quality-note" id="quality" hidden>
+            <i data-lucide="triangle-alert"></i><span></span>
+          </p>
+          <div class="assembly-tip">
+            <i data-lucide="lightbulb"></i>
+            <p>
+              <strong>Encaixe sem adivinhação.</strong> As folhas saem
+              numeradas, com 0,5 cm de imagem repetida para ajudar a colar.
+            </p>
+          </div>
+        </section>
+      </div>
+      <section class="finish">
+        <div class="finish-description">
+          <span class="step-number">3</span>
+          <div>
+            <h2>Agora é imprimir e montar</h2>
+            <p id="finish-summary">
+              Escolha uma imagem para preparar suas folhas.
+            </p>
+          </div>
+        </div>
+        <button class="primary" id="prepare" disabled>
+          <i data-lucide="printer"></i><span>Preparar impressão</span
+          ><i data-lucide="arrow-right"></i>
+        </button>
+      </section>
+      <p class="error" id="error" role="alert" hidden></p>
+      <footer>
+        <span>Feito para facilitar a vida de quem faz a festa.</span
+        ><span><i data-lucide="heart"></i> Um recorte de cada vez.</span>
+      </footer>
+    </main>
+    <dialog id="output-dialog" aria-labelledby="output-title">
+      <div class="dialog-top">
+        <span class="dialog-icon"><i data-lucide="printer"></i></span
+        ><button class="icon-button" data-close aria-label="Fechar">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <h2 id="output-title">Vamos preparar suas folhas</h2>
+      <p id="output-status" role="status" aria-live="polite">Preparando...</p>
+      <progress id="progress" max="100" value="0"></progress>
+      <div id="output-actions" hidden>
+        <div class="ready-info">
+          <i data-lucide="circle-check"></i
+          ><span>A4 • tamanho real • margem para colar</span>
+        </div>
+        <button id="print" class="primary">
+          <i data-lucide="printer"></i> Imprimir agora</button
+        ><button id="share" class="secondary" hidden>
+          <i data-lucide="share-2"></i> Enviar ao app da impressora</button
+        ><button id="download" class="secondary">
+          <i data-lucide="download"></i> Salvar PDF pronto
+        </button>
+        <p class="print-note">
+          O celular abre a seleção da impressora. Se houver ajuste de escala,
+          use <strong>100% / tamanho real</strong> para manter os centímetros.
+        </p>
+        <details class="assembly">
+          <summary>Como juntar as folhas?</summary>
+          <ol>
+            <li>
+              Coloque as folhas na ordem dos números: da esquerda para a
+              direita, de cima para baixo.
+            </li>
+            <li>
+              Nas folhas que têm uma anterior à esquerda ou acima, corte a borda
+              branca junto à linha tracejada.
+            </li>
+            <li>
+              Sobreponha as imagens repetidas, confira o encaixe e cole por
+              trás.
+            </li>
+            <li>Com o painel unido, recorte o contorno externo.</li>
+          </ol>
+        </details>
+      </div>
+      <p id="output-error" class="error" role="alert" hidden></p>
+    </dialog>
+    <dialog id="help-dialog" aria-labelledby="help-title">
+      <div class="dialog-top">
+        <span class="dialog-icon"><i data-lucide="scissors"></i></span
+        ><button class="icon-button" data-close aria-label="Fechar">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <h2 id="help-title">Da foto para a festa</h2>
+      <ol class="help-steps">
+        <li>
+          <strong>Escolha uma imagem.</strong>
+          <p>Ela fica neste aparelho, sem enviar para nenhum servidor.</p>
+        </li>
+        <li>
+          <strong>Diga o tamanho em centímetros.</strong>
+          <p>
+            É o tamanho do painel inteiro. Escolha redondo, arco, retângulo ou
+            cantos arredondados.
+          </p>
+        </li>
+        <li>
+          <strong>Prepare e imprima.</strong>
+          <p>
+            O aplicativo calcula as folhas A4 e gera um PDF no tamanho certo.
+            Você pode imprimir aqui ou abrir no app da impressora.
+          </p>
+        </li>
+        <li>
+          <strong>Junte pelos números.</strong>
+          <p>
+            A pequena faixa de imagem repetida ajuda a encaixar. Cole as folhas
+            e recorte a borda final.
+          </p>
+        </li>
+      </ol>
+      <p class="print-note">
+        A impressora precisa estar configurada no celular. A escolha da
+        impressora e a confirmação ficam na tela do próprio aparelho.
+      </p>
+      <button class="primary" data-close>Entendi, vamos começar</button>
+    </dialog>
+    <div id="print-root" aria-hidden="true"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

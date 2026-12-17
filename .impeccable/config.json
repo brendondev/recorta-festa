@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-17T14:09:49.135Z",
+        "reason": "Agent review: detector reports all roles at 16px because index.html loads CSS through src/main.js. Actual src/style.css sets h1 34px and intro body 15px; mobile h1 28px and body 13px. Rendered desktop and mobile screenshots confirm the hierarchy."
+      }
+    ]
+  }
+}
