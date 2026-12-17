@@ -59,7 +59,7 @@ const state = {
   source: null,
   name: "",
   shape: "rounded",
-  width: 40,
+  width: 50,
   height: 50,
   radius: 3,
   locked: false,
